@@ -1,0 +1,13 @@
+:root {
+  --bg-dark: #1a1a2e;
+  --border: #0f3460;
+  --active-bg: #e94560;
+  --btn-bg: #16213e;
+  --btn-text: #eaeaea;
+  --header-bg: #0f3460;
+  --card-bg: #16213e;
+  --text-primary: #eaeaea;
+  --text-secondary: #a0a0a0;
+  --template-bg: black;
+  --template-text: white;
+}

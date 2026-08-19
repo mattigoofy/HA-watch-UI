@@ -1,0 +1,81 @@
+{%- if states.input_number.template_versie.state == "1.0" -%}
+
+{%- if states.light.hallway_light.state == "on" -%}💡{%- else -%}❌{%- endif -%}<font color=black>_</font> | <font color=black>_</font>{%- if states.light.kitchen_light.state == "on" -%}💡{%- else -%}❌{%- endif -%}<font></font>
+<font color=black>. .</font> hallway | kitchen
+<small>--------------------------------------------</small>
+  garage |         | front door
+<font></font>{%- if states.binary_sensor.front_door_contact.state == "on" -%} ❌ {%- else -%} 🔒 {%- endif -%}<font color=black>___</font> |  📔  | <font color=black>___</font> {%- if states.binary_sensor.side_door_opening.state == "on" -%} ❌ {%- else -%} 🔒  {%- endif -%}<font></font>
+|         |
+<small>--------------------------------------------</small>
+outside | --| <font color=black>. . . .</font>
+<font></font>{%- if states.group.garden_lighting.state == "on" -%} 💡{%- else -%} ❌{%- endif -%} <font color=black>_</font> | /<font color={%- if states.light.front_door_outside_light.state == "on" -%}#f46f03{%- else -%}grey{%- endif -%}>o</font>\<font color=black>_</font>
+
+
+{%- else -%}
+{%- if states.input_number.template_versie.state == "2.0" -%}
+
+
+/<font color={%- if states.switch.desk_outlet_1.state == "on" -%}#f46f03{%- else -%}grey{%- endif -%}>O</font>\<font color=black>__</font> |  <font color=black>____</font>
+_|_  <font color=black>__</font>| <font color=black>__</font>{%- if states.switch.heater.state == "on" -%}🔥{%- else -%} ❌ {%- endif -%} <font color=black>_</font>
+<small>-------------------------------------------</small>
+{{states.sensor.temperature.state}}°C🏠|         | 💧{{states.sensor.humidity.state}}%
+<font color=black>__ _ _ _</font> |  {%- if states.switch.desk_computer.state == "on" -%}<font color=black>_</font>🖥<font color=black>_</font>{%- else -%}<font color=black>_</font>❌<font color=black>_</font>{%- endif -%}  | ⚡{{states.sensor.desk_computer_power.state}}w
+<font></font>{%- if state_attr("climate.thermostat","temperature") == 5.0 -%} <font color=black>__ _</font> off {%- else -%} {{state_attr("climate.thermostat","temperature")}}°C {%- endif -%}🌡|         | 🔋{{states.sensor.thermostat_battery.state}}%
+<small>-----------------------------------‐-------</small>
+🌡<font color=black>__</font> | <font color=black>__</font>🌙
+|
+
+
+{%- else -%}
+{%- if states.input_number.template_versie.state == "3.0" -%}
+
+
+{%- if states.group.living_ambiance.state == "on" -%} 💡 {%- else -%} ❌ {%- endif -%} <font color=black>_</font> | <font color=black>_</font> {%- if states.cover.curtain_2.state == "closed"-%} 🔽 {%- else -%} 🔺️ {%- endif -%}
+Ambiance | canopy
+<small>--------------------------------------------</small>
+<font color=black>_</font> TV <font color=black>__</font> {%- if states.switch.tv.state == "on"-%} ✅ {%- else -%} ☑ {%- endif -%} |         | {%- if states.input_boolean.amplifier.state == "on"-%} ✅ {%- else -%} ☑ {%- endif -%} <font color=black>__</font> amp
+|  💤  |
+projector <font color=black>__</font> {%- if states.switch.projector.state == "on"-%} ✅ {%- else -%} ☑ {%- endif -%} |         | {%- if states.switch.cable_box.state == "on"-%} ✅ {%- else -%} ☑ {%- endif -%}<font color=black>__</font> cable<font color=black>_</font>
+<small>--------------------------------------------</small>
+roll back | roll side
+<font></font>{%- if states.cover.curtain_1.state == "closed" -%} 🔽 {%- else -%} 🔺️ {%- endif -%} <font color=black>__</font> | <font color=black>__</font> {%- if states.cover.curtain_2.state == "closed"-%} 🔽 {%- else -%} 🔺️ {%- endif -%}
+
+
+{%- else -%}
+{%- if states.input_number.template_versie.state == "4.0" -%}
+
+
+{%- if states.input_boolean.amplifier.state == "on"-%} {{state_attr('media_player.amplifier','volume_level')*80}} {%- else -%} off {%- endif -%}<
+🔊+<font color=black>__</font> | <font color=black>__</font>🔊-
+<small>--------------------------------------------</small>
+<font color=black>_</font> TV<font color=black>__</font> {%- if states.switch.tv.state == "on"-%} ✅ {%- else -%} ☑ {%- endif -%} |         | {%- if states.input_boolean.amplifier.state == "on"-%} ✅ {%- else -%} ☑ {%- endif -%} <font color=black>__</font> amp
+|  📵  |
+projector <font color=black>__</font> {%- if states.switch.projector.state == "on"-%} ✅ {%- else -%} ☑ {%- endif -%} |         | {%- if states.switch.cable_box.state == "on"-%} ✅ {%- else -%} ☑ {%- endif -%}<font color=black>__</font> cable <font color=black>_</font>
+<small>--------------------------------------------</small>
+💻-□◁ | 📺+ <font color=black>___</font>
+|
+
+
+{%- else -%}
+{%- if states.input_number.template_versie.state == "5.0" -%}
+
+
+|
+<font color=black>_</font> C 🖥 | C □◁
+<small>--------------------------------------------</small>
+<font color=black>_</font> TV<font color=black>__</font> {%- if states.switch.tv.state == "on"-%} ✅ {%- else -%} ☑ {%- endif -%} |         | {%- if states.input_boolean.amplifier.state == "on"-%} ✅ {%- else -%} ☑ {%- endif -%} <font color=black>__</font> amp
+| 🔉× |
+projector <font color=black>__</font> {%- if states.switch.projector.state == "on"-%} ✅ {%- else -%} ☑ {%- endif -%} |         | {%- if states.switch.cable_box.state == "on"-%} ✅ {%- else -%} ☑ {%- endif -%}<font color=black>__</font> cable <font color=black>_</font>
+<small>--------------------------------------------</small>
+<font color=black>_</font> 📺<font color=black>__</font> | <font color=black>__</font>🎵 ᛒ
+|
+
+
+{%- else -%}
+oops, something went wrong
+
+{%- endif -%}
+{%- endif -%}
+{%- endif -%}
+{%- endif -%}
+{%- endif -%}

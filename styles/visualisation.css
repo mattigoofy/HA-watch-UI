@@ -1,0 +1,91 @@
+.visualisation {
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  width: 30vh;
+  height: 30vh;
+  background: var(--template-bg);
+  text-align: center;
+  overflow: wrap;
+}
+
+#vis-template {
+  font-size: 1.05rem;
+  /* color: var(--template-text); */
+  left: 25%;
+  transform: translate(-50%, -50%);
+}
+
+#vis-template .inner-padded {
+  padding-top: 2.8vh;
+}
+
+#vis-buttons {
+  right: 25%;
+  transform: translate(50%, -50%);
+  background-image: url("../figs/buttons.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Version bar - horizontal switcher */
+.version-bar {
+  display: flex;
+  gap: 8px;
+  margin: 5px 0;
+}
+
+.version-btn {
+  padding: 8px 16px;
+  background: var(--btn-bg);
+  border: 1px solid var(--border);
+  color: var(--btn-text);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.version-btn:hover:not(.active) {
+  background: var(--active-bg);
+  transform: translateY(-1px);
+}
+
+.version-btn.active {
+  background: var(--active-bg) !important;
+  border-color: var(--border);
+  box-shadow: 0 0 10px rgba(233, 69, 96, 0.5);
+}
+
+/* Title and header styling */
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 10px;
+}
+
+.title {
+  color: var(--text-primary);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Center version switcher */
+.version-switcher {
+  position: fixed;
+  top: 10vh;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 20px;
+  background: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  z-index: 1000;
+  border: 1px solid var(--border);
+}

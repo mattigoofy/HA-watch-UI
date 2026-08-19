@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home Assistant watch UI</title>
+  <link rel="stylesheet" href="styles/variables.css">
+  <link rel="stylesheet" href="styles/style.css">
+  <link rel="stylesheet" href="styles/visualisation.css">
+</head>
+<div class="header">
+  <h1 class="title">Home Assistant Watch UI</h1>
+</div>
+
+<div class="version-switcher">
+  <div class="version-bar" id="version-bar">
+    <!-- Buttons will be populated here -->
+  </div>
+</div>
+
+<div class="content">
+  <div id="vis-template" class="visualisation">
+    <div class="inner-padded"></div>
+  </div>
+  <div id="vis-buttons" class="visualisation"></div>
+</div>
+
+<script type="module" src="scripts/visualisation.js"></script>
+</html>
